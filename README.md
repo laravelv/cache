@@ -1,0 +1,29 @@
+# laravel-v/cache
+
+Cache drivers for Laravel V (`import cache`): in-memory `Cache` (TTL,
+typed `get[T]`), `FileCache`, `TaggedCache`, `CacheLock`. Facade:
+`cache.app_cache(app)`.
+
+## Install
+
+```sh
+mkdir -p .vmodules
+git clone https://github.com/laravel-v/cache .vmodules/cache
+git -C .vmodules/cache checkout v0.1.0
+git clone https://github.com/laravel-v/framework .vmodules/laravel
+git -C .vmodules/laravel checkout v0.1.0
+```
+
+## Use
+
+```v
+import cache
+
+mut c := cache.new_cache()
+c.put('k', 'v', 60)
+v := c.get[string]('k') or { '' }
+mut t := cache.new_tagged_cache(mut c, 'pages')
+mut l := cache.new_cache_lock(mut c, 'deploy', 60)
+```
+
+`get[T]` supports `string/int/bool/f64`; anything else returns `none`.
