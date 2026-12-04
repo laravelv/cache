@@ -9,9 +9,9 @@ Cache drivers for Laravel V (`import laravelv.cache`): in-memory `Cache`
 ```sh
 mkdir -p .vmodules/laravelv
 git clone https://github.com/laravelv/cache .vmodules/laravelv/cache
-git -C .vmodules/laravelv/cache checkout v0.1.0
+git -C .vmodules/laravelv/cache checkout v0.5.0
 git clone https://github.com/laravelv/framework .vmodules/laravel
-git -C .vmodules/laravel checkout v0.4.0
+git -C .vmodules/laravel checkout v0.5.0
 ```
 
 ## Use
