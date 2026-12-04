@@ -1,4 +1,4 @@
-# laravel-v/cache
+# laravelv/cache
 
 Cache drivers for Laravel V (`import cache`): in-memory `Cache` (TTL,
 typed `get[T]`), `FileCache`, `TaggedCache`, `CacheLock`. Facade:
@@ -8,9 +8,9 @@ typed `get[T]`), `FileCache`, `TaggedCache`, `CacheLock`. Facade:
 
 ```sh
 mkdir -p .vmodules
-git clone https://github.com/laravel-v/cache .vmodules/cache
+git clone https://github.com/laravelv/cache .vmodules/cache
 git -C .vmodules/cache checkout v0.1.0
-git clone https://github.com/laravel-v/framework .vmodules/laravel
+git clone https://github.com/laravelv/framework .vmodules/laravel
 git -C .vmodules/laravel checkout v0.1.0
 ```
 
