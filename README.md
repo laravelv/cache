@@ -1,23 +1,23 @@
 # laravelv/cache
 
-Cache drivers for Laravel V (`import cache`): in-memory `Cache` (TTL,
-typed `get[T]`), `FileCache`, `TaggedCache`, `CacheLock`. Facade:
+Cache drivers for Laravel V (`import laravelv.cache`): in-memory `Cache`
+(TTL, typed `get[T]`), `FileCache`, `TaggedCache`, `CacheLock`. Facade:
 `cache.app_cache(app)`.
 
 ## Install
 
 ```sh
-mkdir -p .vmodules
-git clone https://github.com/laravelv/cache .vmodules/cache
-git -C .vmodules/cache checkout v0.1.0
+mkdir -p .vmodules/laravelv
+git clone https://github.com/laravelv/cache .vmodules/laravelv/cache
+git -C .vmodules/laravelv/cache checkout v0.1.0
 git clone https://github.com/laravelv/framework .vmodules/laravel
-git -C .vmodules/laravel checkout v0.1.0
+git -C .vmodules/laravel checkout v0.4.0
 ```
 
 ## Use
 
 ```v
-import cache
+import laravelv.cache
 
 mut c := cache.new_cache()
 c.put('k', 'v', 60)
