@@ -1,5 +1,7 @@
 # laravelv/cache
 
+[![CI](https://github.com/laravelv/cache/actions/workflows/ci.yml/badge.svg)](https://github.com/laravelv/cache/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/tag/laravelv/cache)](https://github.com/laravelv/cache/releases)
+
 Cache drivers for Laravel V (`import laravelv.cache`): in-memory `Cache`
 (TTL, typed `get[T]`), `FileCache`, `TaggedCache`, `CacheLock`. Facade:
 `cache.app_cache(app)`.
@@ -27,3 +29,7 @@ mut l := cache.new_cache_lock(mut c, 'deploy', 60)
 ```
 
 `get[T]` supports `string/int/bool/f64`; anything else returns `none`.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
