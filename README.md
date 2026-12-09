@@ -3,17 +3,18 @@
 [![CI](https://github.com/laravelv/cache/actions/workflows/ci.yml/badge.svg)](https://github.com/laravelv/cache/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/tag/laravelv/cache)](https://github.com/laravelv/cache/releases)
 
 Cache drivers for Laravel V (`import laravelv.cache`): in-memory `Cache`
-(TTL, typed `get[T]`), `FileCache`, `TaggedCache`, `CacheLock`. Facade:
-`cache.app_cache(app)`.
+(TTL, typed `get[T]`), `FileCache`, `TaggedCache`, `CacheLock`
+(single-process), plus real Redis (`RedisCache`, atomic `RedisLock`,
+`redis_throttle_hit` — server required). Facade: `cache.app_cache(app)`.
 
 ## Install
 
 ```sh
 mkdir -p .vmodules/laravelv
 git clone https://github.com/laravelv/cache .vmodules/laravelv/cache
-git -C .vmodules/laravelv/cache checkout v0.5.0
-git clone https://github.com/laravelv/framework .vmodules/laravel
-git -C .vmodules/laravel checkout v0.5.0
+git -C .vmodules/laravelv/cache checkout v0.6.0
+git clone https://github.com/laravelv/laravel .vmodules/laravelv/laravel
+git -C .vmodules/laravelv/laravel checkout v0.6.0
 ```
 
 ## Use

@@ -20,14 +20,36 @@ jobs:
           if [ -x "$HOME/vlang/v/v" ]; then echo "$HOME/vlang/v" >> "$GITHUB_PATH"; else echo "$HOME/vlang" >> "$GITHUB_PATH"; fi
       - name: Check V
         run: v version
-      - name: Install laravelv/framework
+      - name: Install laravelv/laravel
         run: |
-          rm -rf "$HOME/.vmodules/laravel"
-          git clone https://github.com/laravelv/framework "$HOME/.vmodules/laravel"
-          git -C "$HOME/.vmodules/laravel" checkout v0.5.0
+          rm -rf "$HOME/.vmodules/laravelv/laravel"
+          git clone https://github.com/laravelv/laravel "$HOME/.vmodules/laravelv/laravel"
+          git -C "$HOME/.vmodules/laravelv/laravel" checkout v0.6.0
       - name: Format check
         run: v fmt -l .
       - name: Vet
         run: v vet .
       - name: Tests
         run: v test .
+
+  conformance:
+    # Canonical ownership: framework files are the source of truth; this
+    # package mirrors them (module line + `laravel.` prefix normalized).
+    # Any drift fails here — sync the mirror, never fork behavior.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout laravelv/laravel
+        uses: actions/checkout@v4
+        with:
+          repository: laravelv/laravel
+          ref: v0.6.0
+          path: framework
+      - name: Mirror conformance
+        run: |
+          set -e
+          norm() { sed -e "s/^module laravel$/module $2/" -e "s/laravel\\./$2./g" "$1"; }
+          for f in cache.v cache_store.v redis_store.v; do
+            diff -u <(norm "framework/$f" cache) <(norm "$f" cache) || (echo "drift: $f" && exit 1)
+          done
+          echo 'mirrors in sync'
