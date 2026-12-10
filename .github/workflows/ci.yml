@@ -26,7 +26,7 @@ jobs:
           git clone https://github.com/laravelv/laravel "$HOME/.vmodules/laravelv/laravel"
           git -C "$HOME/.vmodules/laravelv/laravel" checkout v0.7.0
           mkdir -p "$HOME/.vmodules/laravelv"
-          for p in session workflows mail filesystem broadcasting validation; do
+          for p in session workflows mail filesystem broadcast validation; do
             rm -rf "$HOME/.vmodules/laravelv/$p"
             git clone "https://github.com/laravelv/$p" "$HOME/.vmodules/laravelv/$p"
           done
