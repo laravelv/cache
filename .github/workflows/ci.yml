@@ -24,7 +24,7 @@ jobs:
         run: |
           rm -rf "$HOME/.vmodules/laravelv/laravel"
           git clone https://github.com/laravelv/laravel "$HOME/.vmodules/laravelv/laravel"
-          git -C "$HOME/.vmodules/laravelv/laravel" checkout v0.7.0
+          git -C "$HOME/.vmodules/laravelv/laravel" checkout v0.7.1
           mkdir -p "$HOME/.vmodules/laravelv"
           for p in session workflows mail filesystem broadcast validation; do
             rm -rf "$HOME/.vmodules/laravelv/$p"
@@ -48,7 +48,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: laravelv/laravel
-          ref: v0.7.0
+          ref: v0.7.1
           path: framework
       - name: Mirror conformance
         run: |
